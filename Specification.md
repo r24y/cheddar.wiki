@@ -11,7 +11,7 @@ Each Cheddar file is its own module. You can either `require` or `import` other 
 >     require ./baz;
 >
 >     entry func main(){
->       bar();
+>       grok();
 >       baz.doSomething();
 >     }
 >
@@ -19,8 +19,8 @@ Each Cheddar file is its own module. You can either `require` or `import` other 
 >
 >     // When you declare a function "public", it gets
 >     // exported so other modules can use it
->     public func bar(){
->       stdio.println("bar() called");
+>     public func grok(){
+>       stdio.println("grok() called");
 >     }
 >
 > **baz.ch**
@@ -36,12 +36,12 @@ Each Cheddar file is its own module. You can either `require` or `import` other 
 >
 >     // This relies on the same modules as foo.ch, but since
 >     // they're included differently, the invocations are different.
->     import ./bar;
->     require ./baz;
+>     require ./bar;
+>     import ./baz;
 >
 >     entry func main(){
->       bar();
->       baz.doSomething();
+>       bar.grok();
+>       doSomething();
 >     }
 
 # Variables
