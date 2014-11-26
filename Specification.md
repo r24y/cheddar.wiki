@@ -148,6 +148,11 @@ An operator is similar to a function, and is declared with the `operator` keywor
 
 Operators can be declared `public` and therefore exported. Operators can also be declared `pure`, but right now this has no effect other than communicating its purity to another programmer. This will likely be incorporated into a doctool, if one ever gets written.
 
+An operator identifier matches one of the following regexes:
+
+* `/^\\?[A-Za-z_$][A-Za-z0-9_$]*$/` alphanumeric with optional backslash at the start
+* `/^[:symbol:]+$/` entirely symbolic
+
 # Standard I/O
 > _In the future:_ `process` will refer to an object similar to NodeJS's [`process`](http://nodejs.org/api/process.html). `process.stdin`, `process.stdout`, and `process.stderr` will all be provided. Right now, though, the `stdio` methods will all be implemented as dumbly as possible.
 
