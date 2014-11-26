@@ -1,0 +1,10 @@
+### Specification
+* [Modules](Specification#modules)
+* [Variables](Specification#variables)
+* [Expressions](Specification#expressions)
+* [Conditionals](Specification#conditional)
+* [Error handling](Specification#error-handling)
+* [Types](Specification#types)
+* [Functions](Specification#functions)
+* [Operators](Specification#operators)
+* [Standard I/O](Specification#standard-io)
