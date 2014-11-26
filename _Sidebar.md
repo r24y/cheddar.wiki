@@ -9,4 +9,5 @@
 * [Functions](Specification#functions)
 * [Operators](Specification#operators)
 * [Standard I/O](Specification#standard-io)
+
 ### [Spec 0.1](Spec 0.1)
