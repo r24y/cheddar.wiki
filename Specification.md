@@ -56,7 +56,7 @@ Everything in Cheddar is an expression.
 
     var x = 5;
     var y = x + 2;
-    var z = if (x == 7) {
+    var z = if (y == 7) {
       "Great!";
     } else {
       "Not so great!";
