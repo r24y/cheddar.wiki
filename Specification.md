@@ -146,7 +146,8 @@ An operator is similar to a function, and is declared with the `operator` keywor
       return Complex( a.real + b.real, a.imag + b.imag );
     }
 
-Operators can be declared `public` and therefore exported. Operators can also be declared `pure`, but right now this has no effect other than communicating its purity to another programmer. This will likely be incorporated into a doctool, if one ever gets written.
+Operators can be declared `public` and therefore exported. Operators can also be declared `pure`, which means it cannot modify its operands. The `pure` keyword will also likely be picked up on in
+a doctool, if one ever gets written.
 
 An operator identifier matches one of the following regexes:
 
