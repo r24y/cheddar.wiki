@@ -1,5 +1,7 @@
 This page will constitute the Cheddar specification, whenever I get around to finishing it.
 
+> **Note: at the moment this page is terribly inconsistent with itself. It's really just a brain dump at the moment, and I may or may not ever clean it up.**
+
 # Modules
 Each Cheddar file is its own module. You can either `require` or `import` other modules. `require`d modules will be namespaced; `import`ed modules will be added to the local namespace.
 
@@ -10,25 +12,26 @@ Each Cheddar file is its own module. You can either `require` or `import` other 
 >     import ./bar;
 >     require ./baz;
 >
->     entry func main(){
+>     // `main` needs to be exported.
+>     export main::IO<()> = {
 >       grok();
 >       baz.doSomething();
 >     }
 >
 > **bar.ch**
 >
->     // When you declare a function "public", it gets
+>     // When you `export` a function, it gets
 >     // exported so other modules can use it
->     public func grok(){
+>     export grok::IO<()> = {
 >       stdio.println("grok() called");
 >     }
 >
 > **baz.ch**
 >
->     // This function is declared public, but because foo.ch
+>     // This function is exported, but because foo.ch
 >     // uses "require" instead of "import", must be called as
 >     // baz.doSomething() from within foo.ch.
->     public func doSomething(){
+>     export doSomething::IO<()> = {
 >       stdio.println("doSomething() called");
 >     }
 >
@@ -39,34 +42,28 @@ Each Cheddar file is its own module. You can either `require` or `import` other 
 >     require ./bar;
 >     import ./baz;
 >
->     entry func main(){
+>     export main::IO<()> = {
 >       bar.grok();
 >       doSomething();
 >     }
 
 # Variables
-Variables are declared with the `var` keyword. Constants are declared with either `val` or `const`.
+You can define constants using `let`.
 
-    var x = 5;
-    val y = 4;
-    y = 3;    // compiler error; can't reassign a constant
+    let x = 5;
+    let y = 4;
+    y = 3;    // compiler error; can't reassign
 
 # Expressions
 Everything in Cheddar is an expression.
 
-    var x = 5;
-    var y = x + 2;
-    var z = if (y == 7) {
+    let x = 5;
+    let y = x + 2;
+    let z = if (y == 7) {
       "Great!";
     } else {
       "Not so great!";
-    }; // z now contains the string "Great!"
-
-Declare a variable's type with a colon followed by the type name.
-
-    var greeting:String;
-    greeting = "Hello, world!";
-    greeting = 5; // compiler error
+    }; // z is "Great!"
 
 # Conditional
 If/else just like in C-family languages.
@@ -77,12 +74,18 @@ If/else just like in C-family languages.
       stdio.println("Better get an umbrella.");
     }
 
+Guards just like Haskell.
+
+    let z
+      | x > 50 = "Pretty big."
+      | otherwise = "Not so big."
+
 # Error handling
 Try/catch just like Java, but you still get to return a value if you want.
 
     x = try {
       1/0;
-    } catch(ex:DivideByZeroException) {
+    } catch(ex::DivideByZeroException) {
       stderr.println("Can't do that!");
       Double.NaN;
     };
@@ -90,49 +93,49 @@ Try/catch just like Java, but you still get to return a value if you want.
 # Types
 A type is declared with the `type` keyword.
 
-    type Complex {
-      real:Double;
-      imag:Double;
+    type Complex = {
+      real::Double
+      imag::Double
     }
 
 Types can be declared `public` and therefore exported.
 
 # Functions
-A function is declared with the `func` keyword.
+A function is declared with just parens and curly braces.
 
-    func abs(c:Complex) {
+    abs::Complex = (c::Complex){
       return sqrt( c.real*c.real + c.imag*c.imag );
     }
 
-Functions can be declared `public` and therefore exported.
+You can omit the return type and have the type checker infer it (advanced feature, implement later):
+
+    abs = (c::Complex) {
+      return sqrt( c.real * c.real + c.imag * c.imag );
+    }
+
+Functions can be declared `export`ed.
 
 For simple functions, it might make sense to use the arrow notation:
 
-    func abs(c:Complex) => sqrt( c.real*c.real + c.imag*c.imag );
+    abs(c:Complex) => sqrt( c.real*c.real + c.imag*c.imag );
 
 A function written in arrow notation implicitly returns its last expression. Since an expression can consist of multiple expressions wrapped in curly braces, you can also use arrow notation on more complex functions:
 
-    func abs(c:Complex) => {
-      val r = c.real;
-      val i = c.imag;
+    abs(c:Complex) => {
+      let r = c.real;
+      let i = c.imag;
       sqrt( r*r + i*i );
-    }
-
-One special function is `main()`: to serve as the entry point for a program, it must be written with the `entry` keyword:
-
-    entry func main(){
-      stdio.println("Hello, world!");
     }
 
 ## Calling functions
 
 Any function may be called the way its signature is written:
 
-    z = abs(c);
+    let z = abs(c);
 
 However, you can also use dot notation to call a function. The callee is placed as the first argument:
 
-    z = c.abs();
+    let z = c.abs();
 
 In addition, you can also specify a function as being `pure`, or having no side effects. If you do this, and it has no arguments, then you can call it with dot notation with no parentheses, as if it were a field:
 
